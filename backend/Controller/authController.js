@@ -4,25 +4,16 @@ const jwt = require("jsonwebtoken");
 
 
 
-// 1. FONCTION DE CONNEXION (LOGIN)
-
 const loginUser = async (req, res) => {
     try {
-        const { email, password } = req.body;
-
-        if (!email || !password) {
-            return res.status(400).json({
-                message: "Email et mot de passe obligatoires"
-            });
-        }
-
+       
         const user = await User.findOne({ email });
         if (!user) {
             return res.status(401).json({
                 message: "Email ou mot de passe incorrect"
             });
         }
-
+         console.log("ok")
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) {
             return res.status(401).json({
@@ -30,15 +21,7 @@ const loginUser = async (req, res) => {
             });
         }
 
-        const token = jwt.sign(
-            { 
-                id: user._id,
-                role: user.role 
-            },
-            process.env.JWT_SECRET,
-            { expiresIn: "7d" }
-        );
-
+         console.log("ok")
         return res.status(200).json({
             message: "Connexion réussie",
             token,
@@ -50,6 +33,8 @@ const loginUser = async (req, res) => {
             }
         });
 
+         console.log("ok")
+
     } catch (error) {
         return res.status(500).json({
             message: "Erreur serveur pendant la connexion",
@@ -57,15 +42,11 @@ const loginUser = async (req, res) => {
         });
     }
 }; 
-// 2. FONCTION D'INSCRIPTION (REGISTER)
 
 const registerUser = async (req, res) => { 
     try {
-        const { name, email, password } = req.body;
-
-        if (!name || !email || !password) {
-            return res.status(400).json({ message: "Tous les champs sont obligatoires" });
-        }
+        const { name, email, Telephone, password,photoProfil,dateNaissance,
+            biographie,genre } = req.body;
 
         const existingUser = await User.findOne({ email });
         if (existingUser) {
@@ -78,6 +59,11 @@ const registerUser = async (req, res) => {
             name,
             email,
             password: hashedPassword,
+            Telephone,
+            photoProfil,
+            dateNaissance,
+            biographie,
+            genre
         });
 
         
@@ -86,7 +72,12 @@ const registerUser = async (req, res) => {
             user: {
                 id: user._id,
                 name: user.name,
-                email: user.email
+                email: user.email,
+                Telephone: user.Telephone,
+                photoProfil: user.photoProfil,
+                dateNaissance: user.dateNaissance,
+                biographie: user.biographie,
+                genre: user.genre
             }
         });
 
@@ -97,7 +88,7 @@ const registerUser = async (req, res) => {
         });
     }
 }; 
-// 3. EXPORTATION DES DEUX FONCTIONS
+
 
 module.exports = { 
     loginUser, 

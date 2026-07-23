@@ -7,8 +7,6 @@ const adminSchema = new mongoose.Schema({
     trim: true
   },
 
-  
-
   email: {
     type: String,
     required: true,
@@ -20,11 +18,8 @@ const adminSchema = new mongoose.Schema({
     type: String,
     required: false
   },
-  
-  motDePasse: {
-    type: String,
-    required: true
-    
+  password: {
+    type: String,    
   },
   adresse: {
     type: String

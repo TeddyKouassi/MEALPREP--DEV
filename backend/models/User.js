@@ -1,38 +1,27 @@
-import mongoose from "mongoose"
+const mongoose = require("mongoose")
 
 const clientsSchema = new mongoose.Schema({
 
-  nom: {
+  name: {
     type: String,
     required: true, 
     trim: true 
   },
-  prenom: {
-    type: String,
-    required: true,
-    trim: true
-  },
   email: {
     type: String,
-    required: false,
     unique: true, 
     lowercase: true 
   },
-  numeroTelephone: {
+  Telephone: {
     type: String,
-    required: true
   },
-  motDePasse: {
+  password: {
     type: String,
-    required: true
-
   },
-  
   photoProfil: {
     type: String,
     default: ""
   },
- 
   dateNaissance: {
     type: Date 
   },
